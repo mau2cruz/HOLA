@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modo Demo - IPlantGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+
+<body>
+    <div class="contenedor">
+
+        <!-- NAVEGACIÓN SUPERIOR -->
+        <nav class="navbar">
+            <div class="nav-logo">🌿 IPlantGuard</div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Inicio</a>
+                <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+                <a href="/historial" class="nav-link">📜 Historial</a>
+                <a href="/biblioteca" class="nav-link">📚 Biblioteca</a>
+                <a href="/demo" class="nav-link active">🎯 Demo</a>
+                <a href="/chatbot" class="nav-link">💬 Chatbot</a>
+                <a href="/perfil" class="nav-link">⚙️ Perfil</a>
+            </div>
+        </nav>
+
+        <header>
+            <h1 class="titulo">🎯 Modo Demo</h1>
+            <p class="subtitulo">Prueba IPlantGuard con imágenes de ejemplo</p>
+        </header>
+
+        <div class="tarjeta demo-intro">
+            <h2>¡Bienvenido al Modo Demo!</h2>
+            <p>
+                Sin necesidad de cargar tus propias imágenes, puedes probar todas las funcionalidades 
+                de IPlantGuard utilizando imágenes de ejemplo predefinidas. Esto te permite explorar 
+                cómo funciona el sistema y ver ejemplos de diagnósticos.
+            </p>
+        </div>
+
+        {% if demo_images %}
+        <div class="demo-grid">
+            {% for imagen in demo_images %}
+            <div class="demo-card">
+                <div class="demo-image">
+                    <img src="/uploads/{{ imagen.name }}" alt="{{ imagen.desc }}" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div class="demo-info">
+                    <p style="font-weight: bold; color: #2c3e50;">{{ imagen.desc }}</p>
+                    <a href="/analizar_demo/{{ imagen.name }}" class="btn-primario btn-small">Analizar</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="tarjeta">
+            <p>📭 No hay imágenes de demo disponibles aún.</p>
+            <p>Sube una imagen primero para generar ejemplos de diagnóstico.</p>
+        </div>
+        {% endif %}
+
+        <!-- INSTRUCCIONES -->
+        <div class="tarjeta demo-instrucciones">
+            <h2>¿Cómo funciona el Demo?</h2>
+            <ol class="lista-recomendaciones">
+                <li>
+                    <strong>Selecciona una imagen:</strong> Elige cualquiera de las imágenes de ejemplo disponibles arriba.
+                </li>
+                <li>
+                    <strong>Haz clic en "Analizar":</strong> El sistema procesará la imagen y te mostrará el diagnóstico.
+                </li>
+                <li>
+                    <strong>Revisa los resultados:</strong> Verás el estado de salud, enfermedades detectadas y recomendaciones.
+                </li>
+                <li>
+                    <strong>Explora funcionalidades:</strong> Usa el Dashboard, Biblioteca y Chatbot para aprender más.
+                </li>
+                <li>
+                    <strong>Vuelve al inicio:</strong> Cuando estés listo, sube tu propia imagen para análisis reales.
+                </li>
+            </ol>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="botones-final">
+            <a href="/" class="btn-primario">📸 Subir mi Propia Imagen</a>
+            <a href="/biblioteca" class="btn-secundario">📚 Ver Enfermedades</a>
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
